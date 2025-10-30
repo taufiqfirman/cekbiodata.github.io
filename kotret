@@ -1,0 +1,63 @@
+<div class="form-grid">
+            <div class="form-group">
+                <label for="nama_ayah">Nama Ayah Kandung(Tanpa Gelar) <span class="required-star">*</span></label>
+                <input type="text" id="nama_ayah" name="nama_ayah" value="<?php echo get_form_value('nama_ayah', $data); ?>" placeholder="Contoh: Abdul Manaf" required>
+            </div>
+
+            <div class="form-group">
+                <label for="nik_ayah">NIK Ayah <span class="required-star">*</span></label>
+                <input type="text" id="nik_ayah" name="nik_ayah" value="<?php echo get_form_value('nik_ayah', $data); ?>" placeholder="Contoh: 20432XXXXXXXXXX" required>
+            </div>
+
+            <div class="form-group">
+                <label for="tahun_lahir_ayah">Tahun Lahir Ayah <span class="required-star">*</span></label>
+                <input type="text" id="tahun_lahir_ayah" name="tahun_lahir_ayah" value="<?php echo get_form_value('tahun_lahir_ayah', $data); ?>" placeholder="Contoh: 1945" required>
+            </div>
+
+            <div class="form-group">
+                <label for="pendidikan_ayah">Pendidikan Ayah <span class="required-star">*</span></label>
+                <select id="pendidikan_ayah" name="pendidikan_ayah" required>
+                    <option value="" disabled selected>Pilih Pendidikan Ayah</option>
+                    <?php 
+                        $selected_kelas = get_form_value('pendidikan_ayah', $data);
+                        $kelas_options = ['SD', 'SMP', 'SMA/Sederajat', 'D1', 'D2', 'D3', 'S1', 'S2', 'S3', 'Tidak Sekolah'];
+                        foreach ($kelas_options as $k) {
+                            $selected = ($selected_kelas === $k) ? 'selected' : '';
+                            echo "<option value=\"{$k}\" {$selected}>{$k}</option>";
+                        }
+                    ?>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="pekerjaan_ayah">Pekerjaan Ayah <span class="required-star">*</span></label>
+                <select id="pekerjaan_ayah" name="pekerjaan_ayah" required>
+                    <option value="" disabled selected>Pilih Pekerjaan Ayah</option>
+                    <?php 
+                        $selected_kelas = get_form_value('pekerjaan_ayah', $data);
+                        $kelas_options = ['Petani', 'PNS/TNI/POLRI', 'SMA/Sederajat', 'Karyawan Swasta', 'Pedagang Kecil', 'Pedagang Besar', 
+                        'Wiraswasta', 'Wrausaha', 'Buru', 'Pensiunan', 'Karyawan BUMN', 'Tidak Bekerja', 'Sudah Meninggal'];
+                        foreach ($kelas_options as $k) {
+                            $selected = ($selected_kelas === $k) ? 'selected' : '';
+                            echo "<option value=\"{$k}\" {$selected}>{$k}</option>";
+                        }
+                    ?>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="penghasilan_ayah">Penghasilan Ayah <span class="required-star">*</span></label>
+                <select id="penghasilan_ayah" name="penghasilan_ayah" required>
+                    <option value="" disabled selected>Pilih Penghasilan Ayah</option>
+                    <?php 
+                        $selected_kelas = get_form_value('penghasilan_ayah', $data);
+                        $kelas_options = ['Kurang dari Rp. 500.000', 'Rp. 500.000 - Rp. 999.999', 'Rp. 1.000.000 - 1.999.999', 
+                        'Rp. 2.000.000 - Rp. 4.999.999', 'Rp. 5.000.000 - Rp. 20.000.000', 'Lebih dari Rp. 20.000.000', 'Sudah Meninggal'];
+                        foreach ($kelas_options as $k) {
+                            $selected = ($selected_kelas === $k) ? 'selected' : '';
+                            echo "<option value=\"{$k}\" {$selected}>{$k}</option>";
+                        }
+                    ?>
+                </select>
+            </div>
+        </div>
